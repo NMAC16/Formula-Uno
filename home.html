@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fórmula 1</title>
+  <link rel="stylesheet" href="CSS/home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="Images/Home/formulaonelogo.svg" alt="Formula1 Logo" />
+    </div>
+    <nav class="menu">
+      <a href="home.html">Inicio</a>
+      <a href="escuderias.html">Escuderias</a>
+      <a href="pilotos.html">Pilotos</a>
+      <a href="granpremio.html">Grand Prix</a>
+    </nav>
+  </header>
+
+  <!-- Hero con video -->
+  <section class="car">
+    <video id="intro-video" autoplay muted loop>
+      <source src="Images/Home/F1.mp4" type="video/mp4" />
+      Tu navegador no soporta videos HTML5.
+    </video>
+    <div class="car-content">
+      <h1>Donde la precisión se encuentra con la velocidad.</h1>
+      <p>Descubre todo sobre pilotos, escuderías y circuitos.</p>
+    </div>
+  </section>
+
+  <!-- Botón flotante para activar sonido -->
+  <button id="audio-btn" title="Activar sonido">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="white" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M5 9v6h4l5 5V4l-5 5H5z"/>
+    </svg>
+  </button>
+
+  <!-- Script para activar audio -->
+  <script>
+  const video = document.getElementById('intro-video');
+  const btn = document.getElementById('audio-btn');
+
+  // Estado inicial del video: muted = true
+  video.muted = true;
+
+  // SVGs para iconos
+  const iconOn = `
+    <svg xmlns="http://www.w3.org/2000/svg" fill="white" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M5 9v6h4l5 5V4l-5 5H5z"/>
+      <path d="M15.54 8.46a5 5 0 010 7.07" stroke="white" stroke-width="2" fill="none"/>
+    </svg>
+  `;
+
+  const iconOff = `
+    <svg xmlns="http://www.w3.org/2000/svg" fill="white" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M5 9v6h4l5 5V4l-5 5H5z"/>
+      <line x1="18" y1="6" x2="6" y2="18" stroke="white" stroke-width="2"/>
+    </svg>
+  `;
+
+  // Inicializa icono muteado
+  btn.innerHTML = iconOff;
+  btn.title = 'Activar sonido';
+
+  btn.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (video.muted) {
+      btn.innerHTML = iconOff;
+      btn.title = 'Activar sonido';
+    } else {
+      btn.innerHTML = iconOn;
+      btn.title = 'Silenciar sonido';
+      video.play();
+    }
+  });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+body {
+    background-image: url('../Images/2021\ F1\ Saudi\ Arabian\ GP\ start.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: white;
+    /* Centrado vertical con Flexbox */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el body ocupe toda la altura de la ventana */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Ajusta el 0.5 para más o menos oscuridad */
+    z-index: -1;
+}
+
+main {
+    max-width: 1200px;
+    display: grid;
+    /* Reducimos el tamaño mínimo de la columna para que las cartas sean más finas */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    color: #222;
+    flex-grow: 1;
+    margin: 5rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: rgba(30, 30, 30, 0.85); /* Fondo oscuro semi-transparente */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s ease;
+    border: 2px solid; /* Borde con un grosor definido, pero el color lo pondremos abajo */
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card img {
+    max-width: 150px;
+    margin: 0 auto 1rem;
+    display: block;
+}
+
+/* --- Estilos de texto para las cartas (oscuro/transparente) --- */
+.card h2 {
+    margin: 0.5rem 0;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #e10600; /* Color rojo para el título */
+}
+
+.card p {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+    color: #cccccc; /* Texto principal en gris claro */
+}
+
+.card .pilotos {
+    margin-top: 0.8rem;
+    font-weight: 700;
+    color: #aaaaaa; /* Texto de pilotos en un gris un poco más oscuro */
+    font-size: 0.95rem;
+}
